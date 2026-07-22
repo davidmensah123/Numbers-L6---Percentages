@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Percentages - Interactive Learning</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Kalam -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- MathJax for rendering high-fidelity LaTeX symbols -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            options: {
+                enableMenu: false
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .handwritten {
+            font-family: 'Kalam', cursive;
+        }
+        /* Grey school graph grid background */
+        .grid-bg {
+            background-color: #f1f5f9; /* slate-100 */
+            background-image: 
+                linear-gradient(to right, rgba(148, 163, 184, 0.2) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.2) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        /* Custom scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="grid-bg min-h-screen text-slate-800 flex flex-col pb-12">
+
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b-4 border-fuchsia-600 shadow-md px-6 py-4">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div>
+                <h1 class="text-2xl md:text-3xl font-black text-slate-900 tracking-tight flex items-center gap-2 mt-1">
+                    <i class="fa-solid fa-percent text-fuchsia-600"></i> Percentages & Decimal Multipliers
+                </h1>
+                <p class="text-xs text-slate-500 font-semibold mt-0.5">Interactive Mathematics Learning</p>
+            </div>
+            
+            <!-- Dynamic progress tracker -->
+            <div class="flex items-center gap-4 bg-slate-50 border-2 border-slate-200 rounded-xl p-3 shadow-inner">
+                <div class="text-right">
+                    <p class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Milestones Met</p>
+                    <p class="text-sm font-extrabold text-fuchsia-800" id="progress-score">0 / 32 Tasks Completed</p>
+                </div>
+                <div class="w-24 md:w-32 bg-slate-200 h-3.5 rounded-full overflow-hidden relative border border-slate-300">
+                    <div id="progress-bar-fill" class="bg-fuchsia-600 h-full w-0 transition-all duration-700"></div>
+                </div>
+                <div class="pl-2 border-l-2 border-slate-300 text-center">
+                    <p class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Total Score</p>
+                    <p class="text-base font-black text-amber-500 flex items-center justify-center gap-1">
+                        <i class="fa-solid fa-star animate-pulse"></i> 
+                        <span id="stars-count" class="text-slate-900">0</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Notification Toast Popup -->
+    <div id="notification-toast" class="fixed top-24 right-4 z-50 max-w-sm w-full bg-slate-900 text-white p-4 rounded-xl shadow-2xl border-2 border-fuchsia-500 transform translate-x-full opacity-0 transition-all duration-300 pointer-events-none flex items-start gap-3">
+        <div class="p-1 rounded-full bg-fuchsia-600" id="toast-icon">
+            <i class="fa-solid fa-circle-info"></i>
+        </div>
+        <div>
+            <h4 class="font-bold text-sm" id="toast-title">Notice</h4>
+            <p class="text-xs text-slate-300 mt-0.5" id="toast-message">Feedback statement.</p>
+        </div>
+    </div>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 md:px-8 mt-8 space-y-8">
+
+        <section class="bg-fuchsia-50/90 backdrop-blur-sm border-2 border-fuchsia-200 rounded-2xl p-6 relative overflow-hidden shadow-sm">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-fuchsia-100/50 rounded-full -mr-8 -mt-8 flex items-center justify-center">
+                <i class="fa-solid fa-graduation-cap text-fuchsia-300 text-6xl"></i>
+            </div>
+            <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-fuchsia-600 flex items-center justify-center text-white text-xl shadow-md shrink-0">
+                    <i class="fa-solid fa-bullseye"></i>
+                </div>
+                <div class="z-10 w-full">
+                    <h2 class="text-xl font-bold text-slate-900 tracking-tight">Learning Objectives</h2>
+                    <p class="text-xs text-fuchsia-900 font-semibold mt-1">Master key percentage calculations and problem-solving techniques:</p>
+                    <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4 text-xs font-semibold text-slate-700">
+                        <li class="flex items-center gap-3 bg-white/80 backdrop-blur-sm px-3.5 py-2.5 rounded-xl border border-fuchsia-100 shadow-sm">
+                            <span class="w-5 h-5 rounded-full bg-fuchsia-100 text-fuchsia-700 flex items-center justify-center text-[10px] shrink-0 font-extrabold">✓</span>
+                            <span>Calculate percentages of quantities mentally and using decimal multipliers.</span>
+                        </li>
+                        <li class="flex items-center gap-3 bg-white/80 backdrop-blur-sm px-3.5 py-2.5 rounded-xl border border-fuchsia-100 shadow-sm">
+                            <span class="w-5 h-5 rounded-full bg-fuchsia-100 text-fuchsia-700 flex items-center justify-center text-[10px] shrink-0 font-extrabold">✓</span>
+                            <span>Express one quantity as a percentage of another and compute percentage changes.</span>
+                        </li>
+                        <li class="flex items-center gap-3 bg-white/80 backdrop-blur-sm px-3.5 py-2.5 rounded-xl border border-fuchsia-100 shadow-sm">
+                            <span class="w-5 h-5 rounded-full bg-fuchsia-100 text-fuchsia-700 flex items-center justify-center text-[10px] shrink-0 font-extrabold">✓</span>
+                            <span>Calculate original values before percentage increases or decreases (Reverse Percentages).</span>
+                        </li>
+                        <li class="flex items-center gap-3 bg-white/80 backdrop-blur-sm px-3.5 py-2.5 rounded-xl border border-fuchsia-100 shadow-sm">
+                            <span class="w-5 h-5 rounded-full bg-fuchsia-100 text-fuchsia-700 flex items-center justify-center text-[10px] shrink-0 font-extrabold">✓</span>
+                            <span>Solve multi-step financial, interest, and compound percentage problems.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-white rounded-2xl border-2 border-slate-200 shadow-lg p-6 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-3 h-full bg-fuchsia-600"></div>
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-fuchsia-50 flex items-center justify-center text-fuchsia-700 text-xl font-black">1</div>
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">Starter: Percentages of Amounts</h2>
+                    <p class="text-sm text-slate-500">Fluency drills converting percentages to fractions and building amounts mentally.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <!-- Simple Fractions Method -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 flex flex-col justify-between">
+                    <div>
+                        <span class="px-2 py-0.5 bg-fuchsia-600 text-white rounded font-bold text-[10px] uppercase">1. Simple Fraction Equivalents</span>
+                        <p class="text-[11px] text-slate-500 mt-1">Convert percentage to fraction to evaluate:</p>
+                        
+                        <div class="space-y-2 mt-3">
+                            <div class="bg-white p-2 rounded-lg border border-slate-200 flex items-center justify-between text-xs font-bold">
+                                <span>a) $20\%$ of $£90 =$</span>
+                                <div class="flex items-center gap-1.5">
+                                    <i class="fa-solid fa-circle-notch text-slate-300 text-sm" id="icon-st1-a"></i>
+                                    <input type="number" id="st1-a" placeholder="£" class="w-20 border rounded p-1 text-center font-mono focus:outline-fuchsia-500">
+                                    <button onclick="checkNumItem('st1-a', 18)" class="px-2 py-1 bg-fuchsia-600 text-white text-[10px] font-bold rounded hover:bg-fuchsia-700 transition">Mark</button>
+                                </div>
+                            </div>
+                            <div class="bg-white p-2 rounded-lg border border-slate-200 flex items-center justify-between text-xs font-bold">
+                                <span>b) $25\%$ of $64 =$</span>
+                                <div class="flex items-center gap-1.5">
+                                    <i class="fa-solid fa-circle-notch text-slate-300 text-sm" id="icon-st1-b"></i>
+                                    <input type="number" id="st1-b" placeholder="Answer" class="w-20 border rounded p-1 text-center font-mono focus:outline-fuchsia-500">
+                                    <button onclick="checkNumItem('st1-b', 16)" class="px-2 py-1 bg-fuchsia-600 text-white text-[10px] font-bold rounded hover:bg-fuchsia-700 transition">Mark</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Building Percentages (10%, 5%, 1%) -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 flex flex-col justify-between">
+                    <div>
+                        <span class="px-2 py-0.5 bg-fuchsia-600 text-white rounded font-bold text-[10px] uppercase">2. Building from 10% & 5%</span>
+                        <p class="text-[11px] text-slate-500 mt-1">Combine building blocks to find the total:</p>
+                        
+                        <div class="space-y-2 mt-3">
+                            <div class="bg-white p-2 rounded-lg border border-slate-200 flex items-center justify-between text-xs font-bold">
+                                <span>a) $35\%$ of $£80 =$</span>
+                                <div class="flex items-center gap-1.5">
+                                    <i class="fa-solid fa-circle-notch text-slate-300 text-sm" id="icon-st2-a"></i>
+                                    <input type="number" id="st2-a" placeholder="£" class="w-20 border rounded p-1 text-center font-mono focus:outline-fuchsia-500">
+                                    <button onclick="checkNumItem('st2-a', 28)" class="px-2 py-1 bg-fuchsia-600 text-white text-[10px] font-bold rounded hover:bg-fuchsia-700 transition">Mark</button>
+                                </div>
+                            </div>
+                            <div class="bg-white p-2 rounded-lg border border-slate-200 flex items-center justify-between text-xs font-bold">
+                                <span>b) $65\%$ of $£40 =$</span>
+                                <div class="flex items-center gap-1.5">
+                                    <i class="fa-solid fa-circle-notch text-slate-300 text-sm" id="icon-st2-b"></i>
+                                    <input type="number" id="st2-b" placeholder="£" class="w-20 border rounded p-1 text-center font-mono focus:outline-fuchsia-500">
+                                    <button onclick="checkNumItem('st2-b', 26)" class="px-2 py-1 bg-fuchsia-600 text-white text-[10px] font-bold rounded hover:bg-fuchsia-700 transition">Mark</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contextual Problem -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 flex flex-col justify-between">
+                    <div>
+                        <span class="px-2 py-0.5 bg-fuchsia-600 text-white rounded font-bold text-[10px] uppercase">3. Contextual Problem</span>
+                        <p class="text-[11px] text-slate-600 font-medium mt-1">There are 700 students at Prestwood Academy. $45\%$ of them are girls.</p>
+                        
+                        <div class="bg-white p-3 rounded-lg border border-slate-200 mt-2 space-y-2 text-xs">
+                            <span class="font-bold text-slate-800">Calculate total number of girls:</span>
+                            <div class="flex items-center gap-1.5 pt-1">
+                                <i class="fa-solid fa-circle-notch text-slate-300 text-sm" id="icon-st3"></i>
+                                <input type="number" id="st3" placeholder="Girls" class="w-full border rounded p-1 text-center font-mono focus:outline-fuchsia-500">
+                                <button onclick="checkNumItem('st3', 315)" class="px-3 py-1 bg-fuchsia-600 text-white text-[10px] font-bold rounded hover:bg-fuchsia-700 transition">Mark</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="bg-white rounded-2xl border-2 border-slate-200 shadow-lg p-6 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-3 h-full bg-cyan-500"></div>
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-cyan-50 flex items-center justify-center text-cyan-700 text-xl font-black">2</div>
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">Decimal Multipliers</h2>
+                    <p class="text-sm text-slate-500">Convert percentage operations into a single decimal multiplication.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- Interactive Multiplier Builder Sandbox -->
+                <div class="lg:col-span-5 bg-slate-900 p-5 rounded-2xl border-4 border-slate-700 text-slate-100 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[9px] bg-slate-800 text-cyan-400 font-extrabold px-2.5 py-1 rounded uppercase tracking-wider">Interactive Multiplier Constructor</span>
+                            <i class="fa-solid fa-sliders text-slate-400"></i>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label class="text-xs font-bold text-slate-300 block mb-1">Select Operation:</label>
+                                <select id="sandbox-op" onchange="updateSandboxMultiplier()" class="w-full bg-slate-800 text-cyan-300 border border-slate-700 rounded-lg p-2 text-xs font-bold focus:outline-none">
+                                    <option value="of">Find % of amount</option>
+                                    <option value="inc">Increase by %</option>
+                                    <option value="dec">Decrease by %</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-center mb-1">
+                                    <label class="text-xs font-bold text-slate-300">Percentage Value:</label>
+                                    <span id="sandbox-pct-val" class="text-xs font-mono font-bold text-cyan-400">15%</span>
+                                </div>
+                                <input type="range" id="sandbox-slider" min="1" max="150" value="15" oninput="updateSandboxMultiplier()" class="w-full accent-cyan-500">
+                            </div>
+
+                            <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 text-center space-y-2">
+                                <p class="text-[11px] text-slate-400 uppercase font-bold tracking-wider">Resulting Decimal Multiplier</p>
+                                <p id="sandbox-result-mult" class="text-2xl font-black font-mono text-amber-300">× 0.15</p>
+                                <p id="sandbox-explain" class="text-[11px] text-slate-300 font-mono">15% = 15 ÷ 100 = 0.15</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-slate-800 flex justify-between items-center text-xs font-mono">
+                        <span class="text-slate-400">Base level:</span>
+                        <span class="text-cyan-400 font-bold">100% = 1.0</span>
+                    </div>
+                </div>
+
+                <!-- Multiplier Practice Grid -->
+                <div class="lg:col-span-7 bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-4">
+                    <span class="px-2.5 py-0.5 bg-cyan-600 text-white rounded font-bold text-[10px] uppercase">Multiplier Identification Table</span>
+                    <p class="text-xs text-slate-500 font-medium">Write the decimal multiplier for each operation:</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
+                        
+                        <div class="bg-white p-2.5 rounded-lg border border-slate-200 flex items-center justify-between text-xs font-bold">
+                            <span>a) Find $18\%$ of amount:</span>
+                            <div class="flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-notch text-slate-300 text-sm" id="icon-m-a"></i>
+                                <input type="number" step="0.01" id="m-a" placeholder="Multiplier" class="w-20 border rounded p-1 text-center font-mono focus:outline-cyan-500">
+                                <button onclick="checkNumItem('m-a', 0.18)" class="px-2 py-1 bg-cyan-600 text-white text-[10px] font-bold rounded hover:bg-cyan-700 transition">Mark</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-slate-200 flex items-center justify-between text-xs font-bold">
+                            <span>b) Find $4\%$ of amount:</span>
+                            <div class="flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-notch text-slate-300 text-sm" id="icon-m-b"></i>
+                                <input type="number" step="0.01" id="m-b" placeholder="Multiplier" class="w-20 border rounded p-1 text-center font-mono focus:outline-cyan-500">
+                                <button onclick="checkNumItem('m-b', 0.04)" class="px-2 py-1 bg-cyan-600 text-white text-[10px] font-bold rounded hover:bg-cyan-700 transition">Mark</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-slate-200 flex items-center justify-between text-xs font-bold">
+                            <span>c) Increase by $15\%$:</span>
+                            <div class="flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-notch text-slate-300 text-sm" id="icon-m-c"></i>
+                                <input type="number" step="0.01" id="m-c" placeholder="Multiplier" class="w-20 border rounded p-1 text-center font-mono focus:outline-cyan-500">
+                                <button onclick="checkNumItem('m-c', 1.15)" class="px-2 py-1 bg-cyan-600 text-white text-[10px] font-bold rounded hover:bg-cyan-700 transition">Mark</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-slate-200 flex items-center justify-between text-xs font-bold">
+                            <span>d) Decrease by $25\%$:</span>
+                            <div class="flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-notch text-slate-300 text-sm" id="icon-m-d"></i>
+                                <input type="number" step="0.01" id="m-d" placeholder="Multiplier" class="w-20 border rounded p-1 text-center font-mono focus:outline-cyan-500">
+                                <button onclick="checkNumItem('m-d', 0.75)" class="px-2 py-1 bg-cyan-600 text-white text-[10px] font-bold rounded hover:bg-cyan-700 transition">Mark</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-slate-200 flex items-center justify-between text-xs font-bold">
+                            <span>e) Increase by $3.5\%$:</span>
+                            <div class="flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-notch text-slate-300 text-sm" id="icon-m-e"></i>
+                                <input type="number" step="0.001" id="m-e" placeholder="Multiplier" class="w-20 border rounded p-1 text-center font-mono focus:outline-cyan-500">
+                                <button onclick="checkNumItem('m-e', 1.035)" class="px-2 py-1 bg-cyan-600 text-white text-[10px] font-bold rounded hover:bg-cyan-700 transition">Mark</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-2.5 rounded-lg border border-slate-200 flex items-center justify-between text-xs font-bold">
+                            <span>f) Decrease by $6\%$:</span>
+                            <div class="flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-notch text-slate-300 text-sm" id="icon-m-f"></i>
+                                <input type="number" step="0.01" id="m-f" placeholder="Multiplier" class="w-20 border rounded p-1 text-center font-mono focus:outline-cyan-500">
+                                <button onclick="checkNumItem('m-f', 0.94)" class="px-2 py-1 bg-cyan-600 text-white text-[10px] font-bold rounded hover:bg-cyan-700 transition">Mark</button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="bg-white rounded-2xl border-2 border-slate-200 shadow-lg p-6 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-3 h-full bg-amber-500"></div>
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center text-amber-700 text-xl font-black">3</div>
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">Percentage Change & Comparisons</h2>
+                    <p class="text-sm text-slate-500">Calculate percentage changes and express one amount as a percentage of another.</p>
+                </div>
+            </div>
+
+            <!-- Step-by-Step Worked Examples Banner -->
+            <div class="mb-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Worked Example 1 -->
+                <div class="bg-amber-50/80 border-2 border-amber-200 rounded-xl p-4 shadow-sm space-y-2">
+                    <div class="flex items-center gap-2 text-amber-800 font-bold text-xs">
+                        <span class="w-6 h-6 rounded-full bg-amber-600 text-white flex items-center justify-center text-[10px] font-black shrink-0">E1</span>
+                        <span>Worked Example: Expressing as a Percentage</span>
+                    </div>
+                    <p class="text-xs font-semibold text-slate-800">
+                        <span class="text-amber-900">Question:</span> Express $18$ out of $40$ as a percentage.
+                    </p>
+                    <div class="bg-white rounded-lg p-3 border border-amber-200 text-xs text-slate-700 space-y-1.5 font-medium">
+                        <p class="flex items-center gap-2">
+                            <span class="px-1.5 py-0.5 bg-amber-100 text-amber-800 rounded font-bold text-[10px]">Step 1</span>
+                            <span>Write as a fraction: $\frac{18}{40}$</span>
+                        </p>
+                        <p class="flex items-center gap-2">
+                            <span class="px-1.5 py-0.5 bg-amber-100 text-amber-800 rounded font-bold text-[10px]">Step 2</span>
+                            <span>Simplify fraction: $\frac{18 \div 2}{40 \div 2} = \frac{9}{20}$</span>
+                        </p>
+                        <p class="flex items-center gap-2">
+                            <span class="px-1.5 py-0.5 bg-amber-600 text-white rounded font-bold text-[10px]">Step 3</span>
+                            <span>Multiply by $100\%$: $\frac{9}{20} \times 100 = \mathbf{45\%}$</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Worked Example 2 -->
+                <div class="bg-amber-50/80 border-2 border-amber-200 rounded-xl p-4 shadow-sm space-y-2">
+                    <div class="flex items-center gap-2 text-amber-800 font-bold text-xs">
+                        <span class="w-6 h-6 rounded-full bg-amber-600 text-white flex items-center justify-center text-[10px] font-black shrink-0">E2</span>
+                        <span>Worked Example: Percentage Increase / Decrease</span>
+                    </div>
+                    <p class="text-xs font-semibold text-slate-800">
+                        <span class="text-amber-900">Question:</span> Price falls from $£80$ to $£60$. Calculate % decrease.
+                    </p>
+                    <div class="bg-white rounded-lg p-3 border border-amber-200 text-xs text-slate-700 space-y-1.5 font-medium">
+                        <p class="flex items-center gap-2">
+                            <span class="px-1.5 py-0.5 bg-amber-100 text-amber-800 rounded font-bold text-[10px]">Step 1</span>
+                            <span>Find difference: $£80 - £60 = £20$</span>
+                        </p>
+                        <p class="flex items-center gap-2">
+                            <span class="px-1.5 py-0.5 bg-amber-100 text-amber-800 rounded font-bold text-[10px]">Step 2</span>
+                            <span>Fraction over original: $\frac{\text{Change}}{\text{Original}} = \frac{20}{80} = \frac{1}{4}$</span>
+                        </p>
+                        <p class="flex items-center gap-2">
+                            <span class="px-1.5 py-0.5 bg-amber-600 text-white rounded font-bold text-[10px]">Step 3</span>
+                            <span>Convert to %: $\frac{1}{4} \times 100 = \mathbf{25\% \text{ decrease}}$</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Expressing as Percentage -->
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-4">
+                    <span class="px-2.5 py-0.5 bg-amber-600 text-white rounded font-bold text-[10px] uppercase">1. One Amount as a % of Another</span>
+                    <p class="text-xs text-slate-600 font-semibold">Formula: $\text{Percentage} = \frac{\text{Part}}{\text{Whole}} \times 100$</p>
+
+                    <div class="space-y-3">
+                        <div class="bg-white p-3 rounded-lg border border-slate-200 flex items-center justify-between text-xs font-bold">
+                            <span>a) Express $14$ as a percentage of $35$:</span>
+                            <div class="flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-notch text-slate-300 text-sm" id="icon-pc-a"></i>
+                                <input type="text" id="pc-a" placeholder="%" class="w-20 border rounded p-1 text-center font-mono focus:outline-amber-500">
+                                <button onclick="checkItem('pc-a', '40%')" class="px-2 py-1 bg-amber-600 text-white text-[10px] font-bold rounded hover:bg-amber-700 transition">Mark</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-3 rounded-lg border border-slate-200 flex items-center justify-between text-xs font-bold">
+                            <span>b) Express $£18$ as a percentage of $£72$:</span>
+                            <div class="flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-notch text-slate-300 text-sm" id="icon-pc-b"></i>
+                                <input type="text" id="pc-b" placeholder="%" class="w-20 border rounded p-1 text-center font-mono focus:outline-amber-500">
+                                <button onclick="checkItem('pc-b', '25%')" class="px-2 py-1 bg-amber-600 text-white text-[10px] font-bold rounded hover:bg-amber-700 transition">Mark</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Percentage Increase / Decrease -->
+                <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-4">
+                    <span class="px-2.5 py-0.5 bg-amber-600 text-white rounded font-bold text-[10px] uppercase">2. Percentage Increase / Decrease</span>
+                    <p class="text-xs text-slate-600 font-semibold">Formula: $\text{Percentage Change} = \frac{\text{Change}}{\text{Original}} \times 100$</p>
+
+                    <div class="space-y-3">
+                        <div class="bg-white p-3 rounded-lg border border-slate-200 flex items-center justify-between text-xs font-bold">
+                            <span>a) Video views increase from $20$ to $35$:</span>
+                            <div class="flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-notch text-slate-300 text-sm" id="icon-ch-a"></i>
+                                <input type="text" id="ch-a" placeholder="%" class="w-20 border rounded p-1 text-center font-mono focus:outline-amber-500">
+                                <button onclick="checkItem('ch-a', '75%')" class="px-2 py-1 bg-amber-600 text-white text-[10px] font-bold rounded hover:bg-amber-700 transition">Mark</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-3 rounded-lg border border-slate-200 flex items-center justify-between text-xs font-bold">
+                            <span>b) Price of item falls from $£50$ to $£32$:</span>
+                            <div class="flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-notch text-slate-300 text-sm" id="icon-ch-b"></i>
+                                <input type="text" id="ch-b" placeholder="%" class="w-20 border rounded p-1 text-center font-mono focus:outline-amber-500">
+                                <button onclick="checkItem('ch-b', '36%')" class="px-2 py-1 bg-amber-600 text-white text-[10px] font-bold rounded hover:bg-amber-700 transition">Mark</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="bg-white rounded-2xl border-2 border-slate-200 shadow-lg p-6 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-3 h-full bg-violet-600"></div>
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-violet-50 flex items-center justify-center text-violet-700 text-xl font-black">4</div>
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">Values Before a Percentage Change</h2>
+                    <p class="text-sm text-slate-500">Working backwards to find original values before increases or decreases.</p>
+                </div>
+            </div>
+
+            <!-- Peer Misconception Spotter Panel -->
+            <div class="bg-slate-900 rounded-2xl p-5 border-4 border-slate-700 text-white mb-6">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-full bg-rose-500/20 border-2 border-rose-500 flex items-center justify-center text-rose-400 text-xl font-black shrink-0">
+                        <i class="fa-solid fa-user-xmark"></i>
+                    </div>
+                    <div class="space-y-2">
+                        <span class="text-[10px] bg-rose-600 text-white font-extrabold px-2 py-0.5 rounded uppercase tracking-wider">Misconception Warning: Misguided Mike's Fallacy</span>
+                        <p class="text-xs text-slate-300 italic leading-relaxed">
+                            "The normal price of a television is reduced by $30\%$ in a sale to $£350$. To find the normal price, can't we just add $30\%$ back onto $£350$?"
+                        </p>
+                        <button onclick="toggleMikeExplanation()" class="px-3 py-1.5 bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold rounded-lg transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-lightbulb"></i> Explain Why Mike is Wrong
+                        </button>
+                        <div id="mike-explanation" class="hidden mt-3 p-3 bg-slate-800 rounded-xl border border-slate-700 text-xs text-slate-300 font-mono space-y-1">
+                            <p class="text-amber-300 font-bold">Why adding 30% back fails:</p>
+                            <p>The $30\%$ reduction was calculated on the ORIGINAL larger price ($100\%$), NOT on the sale price ($£350$).</p>
+                            <p>Since $£350 = 70\%$ of the original price ($x$), we must solve $x \times 0.7 = 350 \implies x = \frac{350}{0.7} = £500$.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Drills for Reverse Percentages -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 flex flex-col justify-between">
+                    <div>
+                        <span class="px-2 py-0.5 bg-violet-600 text-white rounded font-bold text-[10px] uppercase">a) Sale Discount</span>
+                        <p class="text-xs text-slate-700 font-medium mt-1">In a sale, prices are reduced by $25\%$. The sale price of a jacket is $£45$.</p>
+                        <p class="text-[11px] text-slate-500 mt-1">Work out the normal price:</p>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-lg border border-slate-200 flex items-center justify-between text-xs font-bold">
+                        <span>Normal price:</span>
+                        <div class="flex items-center gap-1.5">
+                            <i class="fa-solid fa-circle-notch text-slate-300 text-sm" id="icon-rev-a"></i>
+                            <input type="number" id="rev-a" placeholder="£" class="w-20 border rounded p-1 text-center font-mono focus:outline-violet-500">
+                            <button onclick="checkNumItem('rev-a', 60)" class="px-2 py-1 bg-violet-600 text-white text-[10px] font-bold rounded hover:bg-violet-700 transition">Mark</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 flex flex-col justify-between">
+                    <div>
+                        <span class="px-2 py-0.5 bg-violet-600 text-white rounded font-bold text-[10px] uppercase">b) Price Including VAT</span>
+                        <p class="text-xs text-slate-700 font-medium mt-1">The price of a television is $£540$. This includes VAT at $20\%$.</p>
+                        <p class="text-[11px] text-slate-500 mt-1">Work out the price before VAT:</p>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-lg border border-slate-200 flex items-center justify-between text-xs font-bold">
+                        <span>Pre-VAT price:</span>
+                        <div class="flex items-center gap-1.5">
+                            <i class="fa-solid fa-circle-notch text-slate-300 text-sm" id="icon-rev-b"></i>
+                            <input type="number" id="rev-b" placeholder="£" class="w-20 border rounded p-1 text-center font-mono focus:outline-violet-500">
+                            <button onclick="checkNumItem('rev-b', 450)" class="px-2 py-1 bg-violet-600 text-white text-[10px] font-bold rounded hover:bg-violet-700 transition">Mark</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 flex flex-col justify-between">
+                    <div>
+                        <span class="px-2 py-0.5 bg-violet-600 text-white rounded font-bold text-[10px] uppercase">c) Take-Home Salary</span>
+                        <p class="text-xs text-slate-700 font-medium mt-1">After $15\%$ tax deduction, Maya's salary is $£28,900$.</p>
+                        <p class="text-[11px] text-slate-500 mt-1">Work out her gross salary before tax:</p>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-lg border border-slate-200 flex items-center justify-between text-xs font-bold">
+                        <span>Gross salary:</span>
+                        <div class="flex items-center gap-1.5">
+                            <i class="fa-solid fa-circle-notch text-slate-300 text-sm" id="icon-rev-c"></i>
+                            <input type="number" id="rev-c" placeholder="£" class="w-20 border rounded p-1 text-center font-mono focus:outline-violet-500">
+                            <button onclick="checkNumItem('rev-c', 34000)" class="px-2 py-1 bg-violet-600 text-white text-[10px] font-bold rounded hover:bg-violet-700 transition">Mark</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="bg-white rounded-2xl border-2 border-slate-200 shadow-lg p-6 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-3 h-full bg-slate-800"></div>
+            <div class="flex items-center justify-between mb-6 flex-wrap gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-800 text-xl font-black">5</div>
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">Progress Check</h2>
+                        <p class="text-sm text-slate-500">Comprehensive assessment across all percentage conversion and problem-solving skills.</p>
+                    </div>
+                </div>
+                <button onclick="revealAllProgressSolutions()" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl font-bold text-xs transition-all shadow flex items-center gap-2">
+                    <i class="fa-solid fa-eye"></i> Show All Solutions
+                </button>
+            </div>
+
+            <div class="space-y-6">
+                
+                <!-- Part A: Multipliers & Single Step -->
+                <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-4">
+                    <span class="px-2.5 py-0.5 bg-slate-800 text-white rounded font-bold text-[9px] uppercase tracking-wide">Part A: Multiplier Calculations</span>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+                        <div class="bg-white p-3 rounded-lg border border-slate-200 space-y-2 font-bold">
+                            <span>a) $13\%$ of $£60 =$</span>
+                            <div class="flex items-center justify-between pt-1">
+                                <i class="fa-solid fa-circle-notch text-slate-300 text-sm" id="icon-pr-a"></i>
+                                <input type="number" step="0.01" id="pr-a" placeholder="£" class="w-20 border p-1 rounded text-center font-mono">
+                                <button onclick="checkNumItem('pr-a', 7.80)" class="px-2 py-1 bg-slate-800 text-white text-[10px] rounded">Mark</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-3 rounded-lg border border-slate-200 space-y-2 font-bold">
+                            <span>b) $£80$ after $+20\% =$</span>
+                            <div class="flex items-center justify-between pt-1">
+                                <i class="fa-solid fa-circle-notch text-slate-300 text-sm" id="icon-pr-b"></i>
+                                <input type="number" step="0.01" id="pr-b" placeholder="£" class="w-20 border p-1 rounded text-center font-mono">
+                                <button onclick="checkNumItem('pr-b', 96)" class="px-2 py-1 bg-slate-800 text-white text-[10px] rounded">Mark</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-3 rounded-lg border border-slate-200 space-y-2 font-bold">
+                            <span>c) $£45$ after $-10\% =$</span>
+                            <div class="flex items-center justify-between pt-1">
+                                <i class="fa-solid fa-circle-notch text-slate-300 text-sm" id="icon-pr-c"></i>
+                                <input type="number" step="0.01" id="pr-c" placeholder="£" class="w-20 border p-1 rounded text-center font-mono">
+                                <button onclick="checkNumItem('pr-c', 40.50)" class="px-2 py-1 bg-slate-800 text-white text-[10px] rounded">Mark</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-3 rounded-lg border border-slate-200 space-y-2 font-bold">
+                            <span>d) $£70$ after $+5.5\% =$</span>
+                            <div class="flex items-center justify-between pt-1">
+                                <i class="fa-solid fa-circle-notch text-slate-300 text-sm" id="icon-pr-d"></i>
+                                <input type="number" step="0.01" id="pr-d" placeholder="£" class="w-20 border p-1 rounded text-center font-mono">
+                                <button onclick="checkNumItem('pr-d', 73.85)" class="px-2 py-1 bg-slate-800 text-white text-[10px] rounded">Mark</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Part B: Exam Word Problems -->
+                <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-4">
+                    <span class="px-2.5 py-0.5 bg-fuchsia-600 text-white rounded font-bold text-[9px] uppercase tracking-wide">Part B: Exam Problem Applications</span>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                        
+                        <!-- Item 1 -->
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-3">
+                            <p class="font-bold text-slate-800">
+                                1) Court Hire: On weekdays, hiring a tennis court costs $£7.00$ per hour. On Saturdays, the cost is $30\%$ more. How much does it cost to hire a court for 2 hours on Saturday?
+                            </p>
+                            <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                                <i class="fa-solid fa-circle-notch text-slate-300 text-sm" id="icon-ex-1"></i>
+                                <div class="flex items-center gap-1.5">
+                                    <input type="number" step="0.01" id="ex-1" placeholder="£" class="w-24 border p-1.5 rounded text-center font-mono">
+                                    <button onclick="checkNumItem('ex-1', 18.20)" class="px-3 py-1.5 bg-fuchsia-600 text-white text-[10px] font-bold rounded">Mark</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Item 2 -->
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-3">
+                            <p class="font-bold text-slate-800">
+                                2) Caravan Deposit: Total cost of a caravan is $£8,000$ plus VAT at $20\%$. After paying a deposit of $£3,600$, the rest is paid in 6 equal monthly payments. Calculate each monthly payment:
+                            </p>
+                            <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                                <i class="fa-solid fa-circle-notch text-slate-300 text-sm" id="icon-ex-2"></i>
+                                <div class="flex items-center gap-1.5">
+                                    <input type="number" id="ex-2" placeholder="£" class="w-24 border p-1.5 rounded text-center font-mono">
+                                    <button onclick="checkNumItem('ex-2', 1000)" class="px-3 py-1.5 bg-fuchsia-600 text-white text-[10px] font-bold rounded">Mark</button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Part C: Reverse Percentages & Advanced Challenge -->
+                <div class="p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-4">
+                    <span class="px-2.5 py-0.5 bg-amber-600 text-white rounded font-bold text-[9px] uppercase tracking-wide">Part C: Reverse Percentages & Challenge Puzzles</span>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                        
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-3">
+                            <p class="font-bold text-slate-800">
+                                a) Concert Attendance: $35\%$ of attendees at a concert are female. There are $910$ males at the concert. Work out the number of females at the concert:
+                            </p>
+                            <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                                <i class="fa-solid fa-circle-notch text-slate-300 text-sm" id="icon-adv-a"></i>
+                                <div class="flex items-center gap-1.5">
+                                    <input type="number" id="adv-a" placeholder="Females" class="w-24 border p-1.5 rounded text-center font-mono">
+                                    <button onclick="checkNumItem('adv-a', 490)" class="px-3 py-1.5 bg-amber-600 text-white text-[10px] font-bold rounded">Mark</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-3">
+                            <p class="font-bold text-slate-800">
+                                b) Barrel Capacity Challenge: When a barrel is $30\%$ empty, it contains $40$ litres more than when it is $30\%$ full. How many litres does the barrel hold when completely full?
+                            </p>
+                            <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                                <i class="fa-solid fa-circle-notch text-slate-300 text-sm" id="icon-adv-b"></i>
+                                <div class="flex items-center gap-1.5">
+                                    <input type="number" id="adv-b" placeholder="Litres" class="w-24 border p-1.5 rounded text-center font-mono">
+                                    <button onclick="checkNumItem('adv-b', 100)" class="px-3 py-1.5 bg-amber-600 text-white text-[10px] font-bold rounded">Mark</button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="mt-12 text-center text-[10px] text-slate-400 py-6 border-t border-slate-200 max-w-7xl mx-auto w-full px-6 flex justify-between items-center">
+        <p>&copy; STEMATRIX EDUCATION</p>
+    </footer>
+
+    <script>
+        let score = 0;
+        const maxScorePossible = 32;
+        const solvedTasks = new Set();
+
+        window.onload = function() {
+            updateProgressMetrics();
+            updateSandboxMultiplier();
+        };
+
+        function triggerToast(title, message, isSuccess = true) {
+            const toast = document.getElementById("notification-toast");
+            const tIcon = document.getElementById("toast-icon");
+            const tTitle = document.getElementById("toast-title");
+            const tMsg = document.getElementById("toast-message");
+
+            tTitle.textContent = title;
+            tMsg.textContent = message;
+
+            if (isSuccess) {
+                toast.classList.replace("border-rose-500", "border-fuchsia-500");
+                tIcon.className = "p-1 rounded-full bg-fuchsia-600 text-white flex items-center justify-center";
+                tIcon.innerHTML = `<i class="fa-solid fa-circle-check"></i>`;
+            } else {
+                toast.classList.replace("border-fuchsia-500", "border-rose-500");
+                tIcon.className = "p-1 rounded-full bg-rose-600 text-white flex items-center justify-center";
+                tIcon.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i>`;
+            }
+
+            toast.classList.remove("translate-x-full", "opacity-0");
+            setTimeout(() => {
+                toast.classList.add("translate-x-full", "opacity-0");
+            }, 3000);
+        }
+
+        function cleanString(str) {
+            return (str || '').toString().replace(/\s+/g, '').toLowerCase();
+        }
+
+        // Single Text Item Checker
+        function checkItem(elementId, expected) {
+            const val = cleanString(document.getElementById(elementId).value);
+            const target = cleanString(expected);
+            const icon = document.getElementById(`icon-${elementId}`);
+
+            if (val === target) {
+                icon.className = "fa-solid fa-circle-check text-fuchsia-600";
+                triggerToast("Correct Answer!", "Verified successfully.", true);
+                addMilestone(elementId, 1);
+            } else {
+                icon.className = "fa-solid fa-circle-xmark text-rose-600";
+                triggerToast("Incorrect", "Double check your percentage conversion.", false);
+            }
+        }
+
+        // Single Numeric Item Checker
+        function checkNumItem(elementId, expectedNum) {
+            const val = parseFloat(document.getElementById(elementId).value);
+            const icon = document.getElementById(`icon-${elementId}`);
+
+            if (Math.abs(val - expectedNum) < 0.01) {
+                icon.className = "fa-solid fa-circle-check text-fuchsia-600";
+                triggerToast("Correct Answer!", "Numeric value verified.", true);
+                addMilestone(elementId, 1);
+            } else {
+                icon.className = "fa-solid fa-circle-xmark text-rose-600";
+                triggerToast("Incorrect", "Check calculations or rounding.", false);
+            }
+        }
+
+        // Interactive Sandbox Constructor
+        function updateSandboxMultiplier() {
+            const op = document.getElementById("sandbox-op").value;
+            const pct = parseFloat(document.getElementById("sandbox-slider").value);
+            document.getElementById("sandbox-pct-val").textContent = `${pct}%`;
+
+            const multDisplay = document.getElementById("sandbox-result-mult");
+            const explain = document.getElementById("sandbox-explain");
+
+            if (op === "of") {
+                const mult = (pct / 100).toFixed(3).replace(/\.?0+$/, '');
+                multDisplay.textContent = `× ${mult}`;
+                explain.textContent = `${pct}% = ${pct} ÷ 100 = ${mult}`;
+            } else if (op === "inc") {
+                const mult = (1 + pct / 100).toFixed(3).replace(/\.?0+$/, '');
+                multDisplay.textContent = `× ${mult}`;
+                explain.textContent = `100% + ${pct}% = ${100 + pct}% = ${mult}`;
+            } else if (op === "dec") {
+                const mult = (1 - pct / 100).toFixed(3).replace(/\.?0+$/, '');
+                multDisplay.textContent = `× ${mult}`;
+                explain.textContent = `100% - ${pct}% = ${100 - pct}% = ${mult}`;
+            }
+        }
+
+        function toggleMikeExplanation() {
+            const exp = document.getElementById("mike-explanation");
+            exp.classList.toggle("hidden");
+        }
+
+        // Show All Solutions Handler
+        function revealAllProgressSolutions() {
+            document.getElementById("st1-a").value = 18;
+            document.getElementById("st1-b").value = 16;
+            document.getElementById("st2-a").value = 28;
+            document.getElementById("st2-b").value = 26;
+            document.getElementById("st3").value = 315;
+
+            document.getElementById("m-a").value = 0.18;
+            document.getElementById("m-b").value = 0.04;
+            document.getElementById("m-c").value = 1.15;
+            document.getElementById("m-d").value = 0.75;
+            document.getElementById("m-e").value = 1.035;
+            document.getElementById("m-f").value = 0.94;
+
+            document.getElementById("pc-a").value = "40%";
+            document.getElementById("pc-b").value = "25%";
+            document.getElementById("ch-a").value = "75%";
+            document.getElementById("ch-b").value = "36%";
+
+            document.getElementById("rev-a").value = 60;
+            document.getElementById("rev-b").value = 450;
+            document.getElementById("rev-c").value = 34000;
+
+            document.getElementById("pr-a").value = 7.80;
+            document.getElementById("pr-b").value = 96;
+            document.getElementById("pr-c").value = 40.50;
+            document.getElementById("pr-d").value = 73.85;
+
+            document.getElementById("ex-1").value = 18.20;
+            document.getElementById("ex-2").value = 1000;
+            document.getElementById("adv-a").value = 490;
+            document.getElementById("adv-b").value = 100;
+
+            triggerToast("Solutions Loaded", "All progress check solutions populated.", true);
+        }
+
+        // Progress Metrics
+        function addMilestone(milestoneId, pointReward) {
+            if (!solvedTasks.has(milestoneId)) {
+                solvedTasks.add(milestoneId);
+                score += pointReward;
+                updateProgressMetrics();
+            }
+        }
+
+        function updateProgressMetrics() {
+            const display = document.getElementById("progress-score");
+            const fill = document.getElementById("progress-bar-fill");
+            const stars = document.getElementById("stars-count");
+
+            const currentScore = Math.min(score, maxScorePossible);
+            display.textContent = `${currentScore} / ${maxScorePossible} Tasks Completed`;
+            
+            const percentage = (currentScore / maxScorePossible) * 100;
+            fill.style.width = `${percentage}%`;
+            stars.textContent = currentScore;
+        }
+    </script>
+</body>
+</html>
